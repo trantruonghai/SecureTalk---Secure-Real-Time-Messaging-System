@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <RootNamespace>SecureChat.Client.Gui</RootNamespace>
+    <AssemblyName>SecureChat.Gui</AssemblyName>
+    <!-- máy chỉ cài .NET 10/11 vẫn chạy được app net8 -->
+    <RollForward>Major</RollForward>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Dùng lại Network / Services / Security / Models của SecureChat.Client (+ TcpFileTransfer.Core qua Client) -->
+    <ProjectReference Include="..\SecureChat.Client\SecureChat.Client.csproj" />
+  </ItemGroup>
+
+</Project>

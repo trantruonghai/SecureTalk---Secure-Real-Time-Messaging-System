@@ -1,0 +1,58 @@
+using System;
+using System.Text.Json;
+namespace SecureChat.Server
+{
+
+    [Serializable]
+    public class Packet
+    {
+        public string Type { get; set; } = "";
+        public string Sender { get; set; } = "";
+        public string Receiver { get; set; } = "";
+        public string Payload { get; set; } = "";
+        public DateTime Timestamp { get; set; } = DateTime.UtcNow;
+
+        private static readonly JsonSerializerOptions Options = new JsonSerializerOptions
+        {
+            PropertyNameCaseInsensitive = true
+        };
+
+        public string ToJson() => JsonSerializer.Serialize(this, Options);
+
+        public static Packet? FromJson(string json) => JsonSerializer.Deserialize<Packet>(json, Options);
+
+        public static T? ParsePayload<T>(string payload) where T : class
+        {
+            try { return JsonSerializer.Deserialize<T>(payload, Options); }
+            catch (JsonException) { return null; }
+        }
+    }
+
+    /// Payload của gói REGISTER: Client send password hash và public key RSA.
+    public class RegisterRequest
+    {
+        public string PasswordHash { get; set; } = "";
+        public string PublicKey { get; set; } = "";
+        /// Recovery code's hash (tùy chọn) - use for "Forgot password".
+        public string? RecoveryHash { get; set; }
+    }
+
+    public class ChangePasswordRequest
+    {
+        public string OldHash { get; set; } = "";
+        public string NewHash { get; set; } = "";
+    }
+
+    public class SetRecoveryRequest
+    {
+        public string PasswordHash { get; set; } = "";
+        public string RecoveryHash { get; set; } = "";
+    }
+
+    public class ResetPasswordRequest
+    {
+        public string RecoveryHash { get; set; } = "";
+        public string NewHash { get; set; } = "";
+        public string NewRecoveryHash { get; set; } = "";
+    }
+}
